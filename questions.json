@@ -3,7 +3,7 @@
   "tdId": "r2.06-td6",
   "tdLabel": "R2.06 - TD6",
   "title": "Vues, tables système et rappels SQL",
-  "intro": "Formulez, en SQL, sur la base de données exemple, les requêtes d'interrogation suivantes.",
+  "intro": "Formulez, en SQL, sur la base de données exemple, les créations de vues, les insertions et les requêtes d'interrogation suivantes.",
   "database": {
     "name": "gestion-pedagogique",
     "schemaFile": "data/schema.sql",
@@ -20,7 +20,7 @@
       "items": [
         {
           "type": "instruction",
-          "text": "Répondez aux questions suivantes sous forme de requêtes de création de vues, avant de consulter chaque vue par une requête d'interrogation ou des tentatives d'insertion, une valide et une invalide, pour les vues de mise à jour. Les vues à créer ont pour objectifs de créer de nouvelles relations logiques répondants à des besoins fréquents, d'assurer la prise en compte des contraintes d'intégrité de la base ou de limiter la consultation des données pour certains utilisateurs."
+          "text": "Répondez aux questions suivantes sous forme de requêtes de création de vues, avant de consulter chaque vue par une requête d'interrogation ou des tentatives d'insertion, une valide et une invalide, pour les vues de mise à jour. Les vues à créer ont pour objectifs de créer de nouvelles relations logiques répondant à des besoins fréquents, d'assurer la prise en compte des contraintes d'intégrité de la base ou de limiter la consultation des données pour certains utilisateurs."
         },
         {
           "type": "question",
@@ -64,7 +64,7 @@
           "type": "question",
           "id": "q2",
           "num": "2",
-          "statement": "À partir du nombre d'étudiants de chaque groupe d'étudiants de seconde année, donnez le nombre moyen d'étudiants. Nommez la vue `Q2`.",
+          "statement": "À partir du nombre d'étudiants de chaque groupe d'étudiants de seconde année, donnez le nombre moyen d'étudiants par groupe. Nommez la vue `Q2`, de schéma `Q2 (groupeEt, nbEtudiants)`.",
           "expectedCols": 1,
           "expectedRows": 1,
           "expectedLabel": "1 attribut, 1 tuple (9)",
@@ -98,7 +98,7 @@
           "type": "question",
           "id": "q3",
           "num": "3",
-          "statement": "À partir du nombre d'étudiants à qui chaque professeur enseigne, quel est le plus grand nombre d'étudiants ? Nommez la vue `Q3`.",
+          "statement": "À partir du nombre d'étudiants à qui chaque professeur enseigne, quel est le plus grand nombre d'étudiants à qui un professeur enseigne ? Nommez la vue `Q3`, de schéma `Q3 (numProf, nbEtudiants)`.",
           "expectedCols": 1,
           "expectedRows": 1,
           "expectedLabel": "1 attribut, 1 tuple (45)",
@@ -132,13 +132,13 @@
           "type": "question",
           "id": "q4",
           "num": "4",
-          "statement": "À partir de la somme d'heures de cours pour chaque discipline, donnez les codes et libellés des modules ainsi que le pourcentage de ces sommes d'heures par rapport au total des heures de cours dans la discipline correspondante. Nommez la vue `Q4`.",
+          "statement": "À partir de la somme des heures de CM prévues de chaque discipline, donnez les codes et libellés des modules dont la discipline et les heures de CM prévues sont renseignées, ainsi que le pourcentage de leurs heures de CM prévues par rapport au total des heures de CM prévues dans leur discipline. Nommez la vue `Q4`, de schéma `Q4 (discipline, total)` : elle donne la somme des heures de CM prévues de chaque discipline, y compris celle des modules sans discipline (ligne de discipline NULL, écartée ensuite par la jointure).",
           "expectedCols": 3,
           "expectedRows": 9,
           "expectedLabel": "3 attributs, 9 tuples",
           "orderSensitive": false,
           "hashesSorted": [
-            "d1a36c6e49d8522036d62834c57fb41777df801daaba5d9fd77a5a7d8b12ef84"
+            "c8dfdbbed4ce827b145e3b4e108f94bc7da30ee137e5f5a7ce45024c253cac53"
           ],
           "hashOrdered": null,
           "difficulty": 2,
@@ -167,7 +167,7 @@
           "type": "question",
           "id": "q5",
           "num": "5",
-          "statement": "À partir, du nombre de professeurs qui enseignent chaque module d'une part, et de la moyenne de test maximale de ces modules d'autre part, donnez les codes des modules, le nombre de professeurs qui les enseignent et la moyenne de test maximale de ces Modules. Nommez les vues `Q51` (nombre de professeurs) et `Q52` (moyenne maximale).",
+          "statement": "À partir du nombre de professeurs qui enseignent chaque module d'une part, et de la moyenne de test maximale de chaque module noté d'autre part, donnez, pour chaque module à la fois enseigné et noté, son code, le nombre de professeurs qui l'enseignent et sa moyenne de test maximale. Nommez les vues `Q51` (nombre de professeurs), de schéma `Q51 (code, nbProfs)`, et `Q52` (moyenne maximale), de schéma `Q52 (code, moyMax)`.",
           "expectedCols": 3,
           "expectedRows": 6,
           "expectedLabel": "3 attributs, 6 tuples",
@@ -203,7 +203,7 @@
           "type": "question",
           "id": "q6",
           "num": "6",
-          "statement": "À partir de la moins bonne et de la meilleure moyenne de test du module ACSI, donnez les numéros des étudiants et les écarts respectifs entre les éventuelles moyennes de test des étudiants et ces moyennes extrêmes. Nommez la vue `Q6`.",
+          "statement": "À partir de la moins bonne et de la meilleure moyenne de test du module ACSI, donnez les numéros des étudiants notés en ACSI et les écarts respectifs entre leur éventuelle moyenne de test dans ce module et ces moyennes extrêmes. Nommez la vue `Q6`, de schéma `Q6 (moyMin, moyMax)`.",
           "expectedCols": 3,
           "expectedRows": 29,
           "expectedLabel": "3 attributs, 29 tuples",
@@ -237,7 +237,7 @@
           "type": "question",
           "id": "q7",
           "num": "7",
-          "statement": "Créer une vue de mise à jour permettant d'assurer que les discipline insérées ou modifiées ne peuvent être que Gestion, Informatique ou Maths. Nommez la vue `Q7`.",
+          "statement": "Créez une vue de mise à jour permettant d'assurer que les disciplines insérées ou modifiées ne peuvent être que Gestion, Informatique ou Maths. Nommez la vue `Q7` ; elle comporte tous les attributs de `Module`, dans l'ordre de la table.",
           "expectedCols": null,
           "expectedRows": null,
           "expectedLabel": null,
@@ -289,7 +289,7 @@
           "type": "question",
           "id": "q8",
           "num": "8",
-          "statement": "Créer une vue de mise à jour permettant d'assurer que les responsables d'un Module inséré ou modifié doivent enseigner ce Module. Nommez la vue `Q8`.",
+          "statement": "Créez une vue de mise à jour permettant d'assurer que les responsables d'un module inséré ou modifié doivent enseigner ce module. Nommez la vue `Q8` ; elle comporte tous les attributs de `Module`, dans l'ordre de la table.",
           "expectedCols": null,
           "expectedRows": null,
           "expectedLabel": null,
@@ -329,9 +329,6 @@
               "UPDATE Q8 SET RESP = 59 WHERE CODE = 'ACSI'",
               "UPDATE Q8 SET RESP = 60 WHERE CODE = 'ACSI'",
               "UPDATE Q8 SET RESP = 61 WHERE CODE = 'ACSI'",
-              "UPDATE Q8 SET RESP = 665 WHERE CODE = 'ACSI'",
-              "UPDATE Q8 SET RESP = 666 WHERE CODE = 'ACSI'",
-              "UPDATE Q8 SET RESP = 667 WHERE CODE = 'ACSI'",
               "UPDATE Q8 SET RESP = 2316 WHERE CODE = 'ACSI'",
               "UPDATE Q8 SET RESP = 2317 WHERE CODE = 'ACSI'",
               "UPDATE Q8 SET RESP = 2318 WHERE CODE = 'ACSI'"
@@ -341,7 +338,7 @@
                 "objects": {
                   "Q8": "f264bc5ee00f24e40bcc40758bb9b724397f4ab82485d6f3953440da48549c5b"
                 },
-                "probes": "9674e86d2a9cd566e2f8a2cbe0b414351bf3d409e615f141df8f28e0df704f05"
+                "probes": "5434e9e878392b6bce8b05773e106a76347ebd4d57f53836f500d4784feaee64"
               }
             ]
           }
@@ -359,7 +356,7 @@
           "type": "question",
           "id": "q9",
           "num": "9",
-          "statement": "Quels sont les numéros, noms et prénoms des étudiants ayant eu une note dans le module Principes des BD ou dans un de ses sous-modules direct ou pas ?",
+          "statement": "Quels sont les numéros, noms et prénoms des étudiants ayant eu une note dans le module Principes des BD ou dans un de ses sous-modules, directs ou non ?",
           "expectedCols": 3,
           "expectedRows": 19,
           "expectedLabel": "3 attributs, 19 tuples",
@@ -400,7 +397,7 @@
           "type": "question",
           "id": "q11",
           "num": "11",
-          "statement": "Quels sont les groupes de seconde année, dans lesquels un étudiant a obtenu, pour le module Conception de SI, une meilleure note de test que le meilleur étudiant du groupe d'étudiants 3 dans le même Module ?",
+          "statement": "Quels sont les groupes de seconde année, dans lesquels un étudiant a obtenu, pour le module Conception de SI, une meilleure note de test que le meilleur étudiant du groupe d'étudiants 3 de seconde année dans le même module ?",
           "expectedCols": 1,
           "expectedRows": 1,
           "expectedLabel": "1 attribut, 1 tuple (4)",
@@ -434,11 +431,11 @@
         },
         {
           "type": "text",
-          "text": "::: remarques\n\n\nLes valeurs de l'attribut `data_Type` correspondent aux types de données Oracle : `VARCHAR2`, `NUMBER`, `DATE`, etc.\n\n\nLa valeur de l'attribut `constraint_Type` peut être `P`, pour `PRIMAY KEY`, `R`, pour `REFERENCES`, `C` pour `CHECK`, etc.\n\n\nLa valeur de l'attribut `object_Type` peut être `TABLE`, `VIEW`, `FUNCTION`, `PROCEDURE`, `TRIGGER`, `INDEX`, etc.\n\n\n:::"
+          "text": "::: remarques\n\n\nLes valeurs de l'attribut `data_Type` correspondent aux types de données Oracle : `VARCHAR2`, `NUMBER`, `DATE`, etc.\n\n\nLa valeur de l'attribut `constraint_Type` peut être `P`, pour `PRIMARY KEY`, `R`, pour `REFERENCES`, `C` pour `CHECK`, etc.\n\n\nLa valeur de l'attribut `object_Type` peut être `TABLE`, `VIEW`, `FUNCTION`, `PROCEDURE`, `TRIGGER`, `INDEX`, etc.\n\n\n:::"
         },
         {
           "type": "text",
-          "text": "Effectuez les requêtes sur les relations actuelles, pas celles éventuellement dans la corbeille. N'exécutez qu'une seule requête à la fois."
+          "text": "Effectuez les requêtes sur les relations actuelles, pas celles éventuellement dans la corbeille : les tables supprimées sans `PURGE` et leurs contraintes y restent, sous un nom commençant par `BIN$`. N'exécutez qu'une seule requête à la fois."
         },
         {
           "type": "instruction",
@@ -474,7 +471,7 @@
           "type": "question",
           "id": "q13",
           "num": "13",
-          "statement": "Quelle sont les tables ?",
+          "statement": "Quelles sont les tables ?",
           "expectedCols": 1,
           "expectedRows": 5,
           "expectedLabel": "1 attribut, 5 tuples",
@@ -500,7 +497,7 @@
           "type": "question",
           "id": "q14",
           "num": "14",
-          "statement": "Quelles sont les noms des contraintes d'intégrité ?",
+          "statement": "Quels sont les noms des contraintes d'intégrité ?",
           "expectedCols": 1,
           "expectedRows": 21,
           "expectedLabel": "1 attribut, 21 tuples",
@@ -525,7 +522,7 @@
           "type": "question",
           "id": "q15",
           "num": "15",
-          "statement": "Quelles sont les noms des contraintes d'intégrité définies sur des relations ayant au moins un attribut de type VARCHAR2 de 20 caractères ou plus ?",
+          "statement": "Quels sont les noms des contraintes d'intégrité définies sur des relations ayant au moins un attribut de type VARCHAR2 de 20 caractères ou plus ?",
           "expectedCols": 1,
           "expectedRows": 14,
           "expectedLabel": "1 attribut, 14 tuples",
@@ -578,7 +575,7 @@
           "type": "question",
           "id": "q17",
           "num": "17",
-          "statement": "Quels sont les noms des contraintes, les noms attributs sur lesquels elles portent et le type de ces attributs, pour les relations ayant au moins un attribut de type NUMBER ?",
+          "statement": "Quels sont les noms des contraintes, les noms des attributs sur lesquels elles portent et le type de ces attributs, pour les relations ayant au moins un attribut de type NUMBER ?",
           "expectedCols": 3,
           "expectedRows": 27,
           "expectedLabel": "3 attributs, 27 tuples",
@@ -605,7 +602,7 @@
           "type": "question",
           "id": "q18",
           "num": "18",
-          "statement": "Quelles sont les noms des contraintes de clefs primaires ?",
+          "statement": "Quels sont les noms des contraintes de clefs primaires ?",
           "expectedCols": 1,
           "expectedRows": 5,
           "expectedLabel": "1 attribut, 5 tuples",
